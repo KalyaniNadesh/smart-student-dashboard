@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div>
+        <h1>Smart Campus Dashboard</h1>
+        <p class="subtitle">Live overview of students, attendance, announcements &amp; events</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="clock" class="clock">--:--</div>
+      <div id="api-status" class="status status-pending"><span class="dot"></span>Checking API…</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Student statistics -->
+    <section class="stats-grid" id="stats">
+      <div class="stat-card skeleton"></div>
+      <div class="stat-card skeleton"></div>
+      <div class="stat-card skeleton"></div>
+      <div class="stat-card skeleton"></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Attendance summary -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>📊 Attendance Summary</h2>
+          <span class="badge" id="overall-badge">--%</span>
+        </div>
+        <div class="attendance-top">
+          <div class="ring" id="ring"><span id="ring-value">--%</span></div>
+          <div class="attendance-figures" id="attendance-figures"></div>
+        </div>
+        <h3 class="mini-title">By department</h3>
+        <div id="dept-bars" class="bars"></div>
+        <h3 class="mini-title">This week</h3>
+        <div id="weekly" class="weekly"></div>
+      </section>
+
+      <div class="stack">
+        <!-- Announcements -->
+        <section class="panel">
+          <div class="panel-head"><h2>📢 Announcements</h2></div>
+          <ul id="announcements" class="list"></ul>
+        </section>
+
+        <!-- Upcoming events -->
+        <section class="panel">
+          <div class="panel-head"><h2>📅 Upcoming Events</h2></div>
+          <ul id="events" class="list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Smart Campus Dashboard · Flask REST API + Nginx · Docker Compose · GitHub Actions CI/CD → AWS EC2
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
